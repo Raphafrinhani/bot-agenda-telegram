@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telegram-agenda-assistant"
+version = "0.1.0"
+description = "Bot de agenda no Telegram integrado ao Google Calendar"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "pydantic>=2.7,<3", "pydantic-settings>=2.2,<3", "tzdata>=2024.1",
+    "python-telegram-bot>=22.8,<23", "google-api-python-client>=2,<3",
+    "google-auth>=2,<3", "google-auth-httplib2>=0.2,<1", "google-auth-oauthlib>=1,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
