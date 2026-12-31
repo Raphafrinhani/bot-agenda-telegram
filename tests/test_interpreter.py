@@ -99,13 +99,19 @@ def test_number_words_are_grounded(monkeypatch):
     assert interpret("dentista amanhã sete da manhã", SETTINGS, now=NOW).draft.start.hour == 7
 
 
+def test_bare_day_number_needs_the_word_day(monkeypatch):
+    fake(monkeypatch, dia="22")
+    assert interpret("dentista dia 22 às 17h", SETTINGS, now=NOW).draft.start.day == 22
+    assert interpret("dentista 22 às 17h", SETTINGS, now=NOW).kind == "reply"
+
+
 def test_past_time_is_refused(monkeypatch):
     fake(monkeypatch, dia="hoje", hora="8h")
     result = interpret("dentista hoje 8h", SETTINGS, now=NOW)
     assert result.kind == "reply" and "futuro" in result.text
 
 
-@pytest.mark.parametrize("intent,kind", [("consultar", "list"), ("cancelar", "reply"),
+@pytest.mark.parametrize("intent,kind", [("consultar", "list"), ("cancelar", "cancel"),
                                          ("reagendar", "reply"), ("outro", "reply")])
 def test_other_intents_never_create(monkeypatch, intent, kind):
     fake(monkeypatch, intencao=intent)

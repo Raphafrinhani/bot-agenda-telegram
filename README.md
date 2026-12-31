@@ -31,7 +31,12 @@ flowchart LR
 | `/lembrar ID \| 30` e `/lembretes` | Configura e consulta avisos |
 | `/pendentes` | Recupera pedidos interrompidos |
 
-Com a IA ligada, criar e consultar também funcionam por frase: *"marca dentista quinta às 17h por 30 minutos e me avisa 1 hora antes"*. Reagendar e cancelar continuam por comando.
+Com a IA ligada, também funciona por frase:
+
+- *"marca dentista quinta às 17h por 30 minutos e me avisa 1 hora antes"*
+- *"passa o dentista para segunda às 10h"*
+- *"cancela o dentista"*
+- *"o que tenho essa semana?"*
 
 ## Como a IA é usada
 
@@ -40,22 +45,25 @@ O modelo **não decide nada**. Ele só copia trechos da mensagem para um JSON co
 1. **Extração:** o modelo devolve intenção, título, dia, hora, duração e lembrete, com as palavras da pessoa.
 2. **Conferência:** trechos com palavras que não estão na mensagem são descartados. Horário inventado vira pergunta.
 3. **Cálculo:** "quinta" e "5 da tarde" viram data e hora por código, com testes. Pedido ambíguo, como "às 5", também vira pergunta.
-4. **Confirmação:** o resumo aparece no Telegram e só o botão grava na agenda.
+4. **Busca do evento:** para reagendar ou cancelar, o código procura o compromisso na agenda pelo nome. Se houver mais de um, mostra as opções em vez de escolher.
+5. **Confirmação:** o resumo aparece no Telegram e só o botão grava na agenda.
 
 ### Avaliação
 
-Medido com `qwen3.5:4b` em um notebook com RTX 3050 de 4 GB, em 24 frases reservadas, escritas antes da última correção e não usadas para ajustar nada:
+Medido com `qwen3.5:4b` em um notebook com RTX 3050 de 4 GB, em 24 frases reservadas, metade de reagendar e cancelar, escritas antes da medição e não usadas para ajustar nada:
 
 | Medida | Resultado |
 |---|---|
-| Interpretação toda correta | 21 de 24 (88%) |
-| Propostas de evento erradas (data ou hora erradas, ou evento indevido) | 0 de 24 |
-| Tempo por mensagem | mediana de 3,2 s |
+| Interpretação toda correta | 23 de 24 (96%) |
+| Ações erradas propostas (não pedidas, ou com data ou hora erradas) | 0 de 24 |
+| Tempo por mensagem | mediana de 3,1 s |
 | Custo de API | zero, roda localmente |
 
-As três falhas: "oito e meia da manhã" não foi entendido e o bot pediu o horário de novo; "uns 20 minutos" virou lembrete em vez de duração; e um título saiu encurtado. O conjunto é pequeno e foi escrito para o projeto, não veio de usuários reais.
+A falha: em "tira a revisão do carro do dia 20", ele não entendeu o dia e pediu de novo. Foi corrigida depois da medição, sem mudar a nota. Nas rodadas anteriores, com outras frases, o resultado foi 28 de 30 e 21 de 24, também sem ação errada. Os conjuntos são pequenos e foram escritos para o projeto, não vieram de usuários reais.
 
-**Um defeito achado no uso real:** em "médico amanhã às 5", o modelo devolveu "5 da tarde". A conferência percebeu que "tarde" não estava na mensagem, mas descartou o horário inteiro e respondeu que ele faltava. Agora só a parte inventada sai, e o bot pergunta se é manhã ou tarde. As frases já vistas foram para `evals/ajuste.jsonl`, que serve de teste de regressão (47 de 47).
+**Dois problemas achados no uso real.** Em "médico amanhã às 5", o modelo devolveu "5 da tarde". A conferência percebeu que "tarde" não estava na mensagem, mas descartou o horário inteiro e respondeu que ele faltava. Agora só a parte inventada sai, e o bot pergunta se é manhã ou tarde. O outro foi de uso: o bot entendia "cancela o dentista", mas mandava copiar um ID. Hoje ele acha o evento sozinho e pede só a confirmação.
+
+As frases já vistas ficam em `evals/ajuste.jsonl`, como teste de regressão (68 de 71 na última rodada completa, antes dessa mesma correção).
 
 Para repetir, com o Ollama ligado: `.\.venv\Scripts\python.exe evals/avaliar.py`
 
@@ -71,10 +79,10 @@ Mais detalhes em [docs/decisoes.md](docs/decisoes.md).
 
 ## Estado atual
 
-- **150 testes automatizados**, com Telegram, Google e modelo simulados.
+- **169 testes automatizados**, com Telegram, Google e modelo simulados.
 - **Validado com serviços reais** em uma agenda de teste: criação, consulta, reagendamento, cancelamento e entrega de lembrete.
 - **Uso:** um único usuário, rodando localmente. Não está hospedado em nuvem.
-- **Linguagem natural:** criação, consulta e pergunta sobre horário ambíguo validadas em conversa real no Telegram. Cada frase é lida sozinha, sem memória da anterior.
+- **Linguagem natural:** criação, consulta, reagendamento, cancelamento e pergunta sobre horário ambíguo validados em conversa real no Telegram. Cada frase é lida sozinha, sem memória da anterior.
 
 ## Como rodar
 

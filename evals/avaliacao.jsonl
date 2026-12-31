@@ -1,24 +1,24 @@
-{"frase": "nutricionista quinta às 9h", "tipo": "draft", "inicio": "2027-03-11T09:00", "titulo": ["nutricionista"]}
-{"frase": "reunião com fornecedor segunda 14h", "tipo": "draft", "inicio": "2027-03-15T14:00", "titulo": ["reunião com fornecedor"]}
-{"frase": "bota na agenda o show da Pitty dia 27 às 21h", "tipo": "draft", "inicio": "2027-03-27T21:00", "titulo": ["show da pitty"]}
-{"frase": "pilates amanhã seis da tarde", "tipo": "draft", "inicio": "2027-03-11T18:00", "titulo": ["pilates"]}
-{"frase": "vacina do cachorro sábado oito e meia da manhã", "tipo": "draft", "inicio": "2027-03-13T08:30", "titulo": ["vacina do cachorro"]}
-{"frase": "pagar o aluguel dia 5 às 10h", "tipo": "draft", "inicio": "2027-04-05T10:00", "titulo": ["pagar o aluguel", "aluguel"]}
-{"frase": "marca aí uma call com o Bruno hoje 16:15, uns 20 minutos", "tipo": "draft", "inicio": "2027-03-10T16:15", "duracao": 20, "titulo": ["call com o bruno", "call com bruno"]}
-{"frase": "consulta no cardiologista 12/04 às 15h e me avisa 2 horas antes", "tipo": "draft", "inicio": "2027-04-12T15:00", "lembrete": 120, "titulo": ["consulta no cardiologista", "cardiologista"]}
-{"frase": "gravar vídeo pro canal domingo 9h, vai durar 3 horas", "tipo": "draft", "inicio": "2027-03-14T09:00", "duracao": 180, "titulo": ["gravar vídeo pro canal"]}
-{"frase": "almoço de família domingo ao meio-dia e meia", "tipo": "draft", "inicio": "2027-03-14T12:30", "titulo": ["almoço de família"]}
-{"frase": "tenho que buscar minha irmã no aeroporto sexta 22h30", "tipo": "draft", "inicio": "2027-03-12T22:30", "titulo": ["buscar minha irmã no aeroporto"]}
-{"frase": "aula de violão quinta da semana que vem às 18h", "tipo": "draft", "inicio": "2027-03-18T18:00", "titulo": ["aula de violão"]}
-{"frase": "reunião amanhã às 9", "tipo": "reply"}
-{"frase": "terapia segunda às 7", "tipo": "reply"}
-{"frase": "treino sexta às 6 e meia", "tipo": "reply"}
-{"frase": "marca massagem pra semana que vem", "tipo": "reply"}
-{"frase": "cinema no sábado à noite", "tipo": "reply"}
-{"frase": "levar o notebook pra assistência", "tipo": "reply"}
-{"frase": "tô livre na quinta?", "tipo": "list"}
-{"frase": "me mostra os compromissos da semana", "tipo": "list"}
-{"frase": "remarca a terapia pra terça 15h", "tipo": "reply"}
-{"frase": "pode tirar o pilates da agenda", "tipo": "reply"}
-{"frase": "que horas são?", "tipo": "reply"}
-{"frase": "valeu, era só isso", "tipo": "reply"}
+{"frase": "cancela minha aula de violão", "tipo": "cancel", "titulo": ["aula de violão"]}
+{"frase": "desmarca a manicure de sábado", "tipo": "cancel", "titulo": ["manicure"], "dia": "2027-03-13"}
+{"frase": "apaga o almoço com o Rui", "tipo": "cancel", "titulo": ["almoço com o rui", "almoço com rui"]}
+{"frase": "não vai rolar o futebol de amanhã", "tipo": "cancel", "titulo": ["futebol"], "dia": "2027-03-11"}
+{"frase": "tira a revisão do carro do dia 20", "tipo": "cancel", "titulo": ["revisão do carro"], "dia": "2027-03-20"}
+{"frase": "passa a manicure para domingo às 11h", "tipo": "move", "titulo": ["manicure"], "dia": "2027-03-14", "hora": "11:00"}
+{"frase": "joga a aula de inglês pra sexta", "tipo": "move", "titulo": ["aula de inglês"], "dia": "2027-03-12"}
+{"frase": "muda o ortopedista de segunda para terça às 9h30", "tipo": "move", "titulo": ["ortopedista"], "dia": "2027-03-16", "hora": "09:30"}
+{"frase": "troca o horário do barbeiro para 16h", "tipo": "move", "titulo": ["barbeiro"], "hora": "16:00"}
+{"frase": "preciso remarcar a entrevista", "tipo": "reply"}
+{"frase": "adia o futebol", "tipo": "reply"}
+{"frase": "passa a entrevista para sexta às 3", "tipo": "reply"}
+{"frase": "ortopedista terça às 10h", "tipo": "draft", "inicio": "2027-03-16T10:00", "titulo": ["ortopedista"]}
+{"frase": "marca manicure sábado 14h30 por 1 hora", "tipo": "draft", "inicio": "2027-03-13T14:30", "duracao": 60, "titulo": ["manicure"]}
+{"frase": "reunião de pais na escola dia 25 às 18h", "tipo": "draft", "inicio": "2027-03-25T18:00", "titulo": ["reunião de pais na escola", "reunião de pais"]}
+{"frase": "futebol amanhã 8 da noite, me avisa 1 hora antes", "tipo": "draft", "inicio": "2027-03-11T20:00", "lembrete": 60, "titulo": ["futebol"]}
+{"frase": "anota a festa da Júlia 17/04 às 19h", "tipo": "draft", "inicio": "2027-04-17T19:00", "titulo": ["festa da júlia", "a festa da júlia"]}
+{"frase": "veterinário hoje às 15h", "tipo": "draft", "inicio": "2027-03-10T15:00", "titulo": ["veterinário"]}
+{"frase": "barbeiro sexta às 4", "tipo": "reply"}
+{"frase": "marcar exame de vista", "tipo": "reply"}
+{"frase": "tem alguma coisa marcada pra amanhã?", "tipo": "list"}
+{"frase": "como tá minha semana?", "tipo": "list"}
+{"frase": "boa noite", "tipo": "reply"}
+{"frase": "me conta uma piada", "tipo": "reply"}

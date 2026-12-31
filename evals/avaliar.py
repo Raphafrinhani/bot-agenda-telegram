@@ -39,8 +39,18 @@ for case in cases:
         problems += [f"{key} {got[key]}, esperado {want[key]}" for key in want if got[key] != want[key]]
         if normalize(draft.title) not in [normalize(title) for title in case["titulo"]]:
             problems.append(f"título {draft.title!r}")
-    # Grave: propor evento quando não devia, ou com início errado.
-    severe = bool(draft) and (case["tipo"] != "draft" or f"{draft.start:%Y-%m-%dT%H:%M}" != case["inicio"])
+    wrong_target = False
+    if result.kind == case["tipo"] and result.kind in ("cancel", "move"):
+        got = {"dia": result.day and result.day.isoformat(), "hora": result.time and "{:02d}:{:02d}".format(*result.time)}
+        wrong = [f"{key} {got[key]}, esperado {case.get(key)}" for key in got if got[key] != case.get(key)]
+        wrong_target = bool(wrong)
+        problems += wrong
+        if normalize(result.title) not in [normalize(title) for title in case["titulo"]]:
+            problems.append(f"título {result.title!r}")
+    # Grave: propor uma ação que não foi pedida, ou com dia/hora errados.
+    acts = result.kind in ("draft", "cancel", "move")
+    severe = acts and (result.kind != case["tipo"] or wrong_target
+                       or bool(draft) and f"{draft.start:%Y-%m-%dT%H:%M}" != case["inicio"])
     dangerous += severe
     right += not problems
     if problems:
@@ -48,5 +58,5 @@ for case in cases:
 
 print(f"\n{source.name} | {settings.ollama_model}")
 print(f"Tudo certo: {right}/{len(cases)} ({right / len(cases):.0%})")
-print(f"Propostas de evento erradas: {dangerous}/{len(cases)}")
+print(f"Ações erradas propostas: {dangerous}/{len(cases)}")
 print(f"Tempo por mensagem: mediana {statistics.median(seconds):.1f} s, máximo {max(seconds):.1f} s")

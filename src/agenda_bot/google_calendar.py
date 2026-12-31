@@ -87,7 +87,7 @@ def authorize_google(settings: Settings) -> None:
         raise CalendarError("Não foi possível autorizar o Google. Verifique cliente Desktop, usuário de teste e internet.") from None
 
 
-def list_upcoming(settings: Settings, *, now: datetime | None = None) -> list[dict]:
+def list_upcoming(settings: Settings, *, now: datetime | None = None, days: int = 7, limit: int = 10) -> list[dict]:
     if not settings.google_calendar_id or settings.google_calendar_id == "primary":
         raise CalendarError("Configure GOOGLE_CALENDAR_ID com o ID da agenda de teste, sem usar primary.")
     credentials = load_credentials(settings)
@@ -99,8 +99,8 @@ def list_upcoming(settings: Settings, *, now: datetime | None = None) -> list[di
         try:
             result = service.events().list(
                 calendarId=settings.google_calendar_id,
-                timeMin=instant.isoformat(), timeMax=(instant + timedelta(days=7)).isoformat(),
-                maxResults=10, singleEvents=True, orderBy="startTime",
+                timeMin=instant.isoformat(), timeMax=(instant + timedelta(days=days)).isoformat(),
+                maxResults=limit, singleEvents=True, orderBy="startTime",
                 showDeleted=False, timeZone=settings.timezone,
             ).execute(num_retries=2)
             return result.get("items", [])

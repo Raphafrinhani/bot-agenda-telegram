@@ -17,6 +17,7 @@ from agenda_bot.commands import parse_draft
 from agenda_bot.storage import Store
 from agenda_bot import mutations
 from agenda_bot import reminders
+from agenda_bot.event_changes import prepare_change
 from agenda_bot.interpreter import InterpreterError, interpret
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -35,7 +36,8 @@ HELP_TEXT = (
     "/lembretes — consultar estado dos avisos\n\n"
     "Copie o ID mostrado em /agenda. Sem duração: 60 min (ou padrão configurado).\n"
     "Mantenha o bot ligado para receber avisos.\n"
-    "Com a IA local ligada, escreva também: dentista quinta às 17h."
+    "Com a IA local ligada, escreva também:\n"
+    "dentista quinta às 17h · passa o dentista para sexta · cancela o dentista."
 )
 
 
@@ -94,10 +96,14 @@ async def natural_message(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
             await agenda(update, context)
             return
         text = understood.text
-        if understood.kind == "draft":
+        if understood.kind != "reply":
+            store, owner = Store(settings.database_path), update.effective_user.id
             source = f"{update.effective_chat.id}:{update.message.message_id}"
-            operation = await asyncio.to_thread(mutations.prepare, settings, Store(settings.database_path), source,
-                                                update.effective_user.id, "create", understood.draft)
+            if understood.kind == "draft":
+                operation = await asyncio.to_thread(mutations.prepare, settings, store, source, owner,
+                                                    "create", understood.draft)
+            else:
+                operation = await asyncio.to_thread(prepare_change, settings, store, source, owner, understood)
             text, keyboard = operation_view(operation, settings.timezone)
     except (CalendarError, InterpreterError) as exc:
         text = str(exc)
