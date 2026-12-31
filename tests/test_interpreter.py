@@ -87,6 +87,18 @@ def test_invented_time_is_discarded(monkeypatch):
     assert result.kind == "reply" and "o horário" in result.text
 
 
+def test_invented_period_becomes_question(monkeypatch):
+    # Caso real no Telegram: "às 5" voltou do modelo como "5 da tarde".
+    fake(monkeypatch, titulo="médico", dia="amanhã", hora="5 da tarde")
+    result = interpret("médico amanhã às 5", SETTINGS, now=NOW)
+    assert result.kind == "reply" and "manhã ou da tarde" in result.text
+
+
+def test_number_words_are_grounded(monkeypatch):
+    fake(monkeypatch, dia="amanhã", hora="7 da manhã")
+    assert interpret("dentista amanhã sete da manhã", SETTINGS, now=NOW).draft.start.hour == 7
+
+
 def test_past_time_is_refused(monkeypatch):
     fake(monkeypatch, dia="hoje", hora="8h")
     result = interpret("dentista hoje 8h", SETTINGS, now=NOW)

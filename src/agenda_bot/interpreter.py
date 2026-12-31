@@ -11,7 +11,7 @@ from pydantic import BaseModel, ValidationError
 
 from agenda_bot.commands import EventDraft, parse_draft
 from agenda_bot.config import Settings
-from agenda_bot.portuguese_time import Unclear, normalize, resolve_date, resolve_minutes, resolve_time
+from agenda_bot.portuguese_time import Unclear, resolve_date, resolve_minutes, resolve_time, with_digits
 
 MAX_MESSAGE = 500
 
@@ -53,6 +53,8 @@ EXAMPLES = [
                 duracao="1 hora", lembrete="20 minutos antes")),
     ("academia amanhã 7 da manhã",
      Extraction(intencao="criar", titulo="academia", dia="amanhã", hora="7 da manhã", duracao="", lembrete="")),
+    ("reunião terça às 4",
+     Extraction(intencao="criar", titulo="reunião", dia="terça", hora="4", duracao="", lembrete="")),
     ("preciso marcar o veterinário",
      Extraction(intencao="criar", titulo="veterinário", dia="", hora="", duracao="", lembrete="")),
     ("o que eu tenho essa semana?",
@@ -82,8 +84,14 @@ def extract(message: str, settings: Settings) -> Extraction:
 
 def grounded(piece: str, message: str) -> str:
     """Descarta o trecho se alguma palavra dele não estiver na mensagem original."""
-    words = normalize(message).split()
-    return piece.strip() if all(word in words for word in normalize(piece).split()) else ""
+    words = with_digits(message).split()
+    return piece.strip() if all(word in words for word in with_digits(piece).split()) else ""
+
+
+def grounded_time(piece: str, message: str) -> str:
+    """Mantém só o que a pessoa disse: "às 5" lido como "5 da tarde" volta a ser "5"."""
+    words = with_digits(message).split()
+    return " ".join(word for word in with_digits(piece).split() if word in words)
 
 
 def interpret(message: str, settings: Settings, *, now: datetime | None = None) -> Interpretation:
@@ -99,7 +107,8 @@ def interpret(message: str, settings: Settings, *, now: datetime | None = None) 
     if data.intencao == "outro":
         return Interpretation("reply", text="Eu cuido da sua agenda. Exemplo: \"dentista quinta às 17h\". Veja /help.")
 
-    title, day, hour = (grounded(piece, message) for piece in (data.titulo, data.dia, data.hora))
+    title, day = grounded(data.titulo, message), grounded(data.dia, message)
+    hour = grounded_time(data.hora, message)
     duration, reminder = grounded(data.duracao, message), grounded(data.lembrete, message)
     missing = [name for name, value in (("o compromisso", title), ("o dia", day), ("o horário", hour)) if not value]
     if missing:

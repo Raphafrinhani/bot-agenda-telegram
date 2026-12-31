@@ -44,16 +44,18 @@ O modelo **não decide nada**. Ele só copia trechos da mensagem para um JSON co
 
 ### Avaliação
 
-Medido com `qwen3.5:4b` em um notebook com RTX 3050 de 4 GB, em 30 frases reservadas, escritas antes do teste e não usadas para ajustar o prompt:
+Medido com `qwen3.5:4b` em um notebook com RTX 3050 de 4 GB, em 24 frases reservadas, escritas antes da última correção e não usadas para ajustar nada:
 
 | Medida | Resultado |
 |---|---|
-| Interpretação toda correta | 28 de 30 (93%) |
-| Propostas de evento erradas (data ou hora erradas, ou evento indevido) | 0 de 30 |
-| Tempo por mensagem | mediana de 3,1 s |
+| Interpretação toda correta | 21 de 24 (88%) |
+| Propostas de evento erradas (data ou hora erradas, ou evento indevido) | 0 de 24 |
+| Tempo por mensagem | mediana de 3,2 s |
 | Custo de API | zero, roda localmente |
 
-As duas falhas: um título curto demais ("Oficina" em vez de "levar o carro na oficina") e um horário por extenso ("sete da manhã") que o bot pediu de novo. O conjunto é pequeno e foi escrito para o projeto, não veio de usuários reais.
+As três falhas: "oito e meia da manhã" não foi entendido e o bot pediu o horário de novo; "uns 20 minutos" virou lembrete em vez de duração; e um título saiu encurtado. O conjunto é pequeno e foi escrito para o projeto, não veio de usuários reais.
+
+**Um defeito achado no uso real:** em "médico amanhã às 5", o modelo devolveu "5 da tarde". A conferência percebeu que "tarde" não estava na mensagem, mas descartou o horário inteiro e respondeu que ele faltava. Agora só a parte inventada sai, e o bot pergunta se é manhã ou tarde. As frases já vistas foram para `evals/ajuste.jsonl`, que serve de teste de regressão (47 de 47).
 
 Para repetir, com o Ollama ligado: `.\.venv\Scripts\python.exe evals/avaliar.py`
 
@@ -69,10 +71,10 @@ Mais detalhes em [docs/decisoes.md](docs/decisoes.md).
 
 ## Estado atual
 
-- **148 testes automatizados**, com Telegram, Google e modelo simulados.
+- **150 testes automatizados**, com Telegram, Google e modelo simulados.
 - **Validado com serviços reais** em uma agenda de teste: criação, consulta, reagendamento, cancelamento e entrega de lembrete.
 - **Uso:** um único usuário, rodando localmente. Não está hospedado em nuvem.
-- **Linguagem natural:** avaliada com o modelo real, mas ainda não validada em conversa real no Telegram. Cada frase é lida sozinha, sem memória da anterior.
+- **Linguagem natural:** criação de evento e pergunta sobre horário ambíguo validadas em conversa real no Telegram. Cada frase é lida sozinha, sem memória da anterior.
 
 ## Como rodar
 
