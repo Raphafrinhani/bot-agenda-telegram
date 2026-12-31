@@ -74,7 +74,7 @@ Mais detalhes em [docs/decisoes.md](docs/decisoes.md).
 - **150 testes automatizados**, com Telegram, Google e modelo simulados.
 - **Validado com serviços reais** em uma agenda de teste: criação, consulta, reagendamento, cancelamento e entrega de lembrete.
 - **Uso:** um único usuário, rodando localmente. Não está hospedado em nuvem.
-- **Linguagem natural:** criação de evento e pergunta sobre horário ambíguo validadas em conversa real no Telegram. Cada frase é lida sozinha, sem memória da anterior.
+- **Linguagem natural:** criação, consulta e pergunta sobre horário ambíguo validadas em conversa real no Telegram. Cada frase é lida sozinha, sem memória da anterior.
 
 ## Como rodar
 
