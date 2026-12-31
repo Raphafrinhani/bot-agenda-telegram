@@ -22,7 +22,9 @@ class Settings(BaseSettings):
     google_credentials_path: Path = Path("private/credentials.json")
     google_token_path: Path = Path("private/token.json")
     database_path: Path = Path("data/agenda.sqlite3")
-    ai_provider: Literal["disabled"] = "disabled"
+    ai_provider: Literal["disabled", "ollama"] = "disabled"
+    ollama_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "qwen3.5:4b"
 
     @field_validator("telegram_bot_token", "telegram_user_id", "google_calendar_id", mode="before")
     @classmethod

@@ -24,4 +24,11 @@ Use uma **agenda de teste**, não a principal. O bot recusa o ID `primary`.
 
 Com o app em modo de teste, a autorização do Google vence em 7 dias; repita `--google-auth`. O processo precisa ficar aberto para enviar lembretes.
 
+## Linguagem natural (opcional)
+
+1. Instale o [Ollama](https://ollama.com) e baixe o modelo: `ollama pull qwen3.5:4b`.
+2. No `.env`, use `AI_PROVIDER=ollama`.
+
+As mensagens vão para o endereço em `OLLAMA_URL`. O padrão é o próprio computador.
+
 `.env`, `private/` e `data/` estão no `.gitignore`. Nunca os publique.

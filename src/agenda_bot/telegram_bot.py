@@ -17,6 +17,7 @@ from agenda_bot.commands import parse_draft
 from agenda_bot.storage import Store
 from agenda_bot import mutations
 from agenda_bot import reminders
+from agenda_bot.interpreter import InterpreterError, interpret
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -33,7 +34,8 @@ HELP_TEXT = (
     "/lembrar ID | minutos — configurar aviso antes do evento\n"
     "/lembretes — consultar estado dos avisos\n\n"
     "Copie o ID mostrado em /agenda. Sem duração: 60 min (ou padrão configurado).\n"
-    "Mantenha o bot ligado para receber avisos. Mensagens naturais entram depois."
+    "Mantenha o bot ligado para receber avisos.\n"
+    "Com a IA local ligada, escreva também: dentista quinta às 17h."
 )
 
 
@@ -76,7 +78,32 @@ async def fallback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         if command in handlers:
             await handlers[command](update, context)
             return
+        if text and not text.startswith("/") and context.bot_data["settings"].ai_provider == "ollama":
+            await natural_message(update, context)
+            return
         await update.message.reply_text("Para agendar use /criar Título | DD/MM/AAAA | HH:MM. Veja /help.")
+
+
+async def natural_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """A IA só preenche o rascunho; a gravação exige o mesmo botão Confirmar."""
+    settings = context.bot_data["settings"]
+    keyboard = None
+    try:
+        understood = await asyncio.to_thread(interpret, update.message.text, settings)
+        if understood.kind == "list":
+            await agenda(update, context)
+            return
+        text = understood.text
+        if understood.kind == "draft":
+            source = f"{update.effective_chat.id}:{update.message.message_id}"
+            operation = await asyncio.to_thread(mutations.prepare, settings, Store(settings.database_path), source,
+                                                update.effective_user.id, "create", understood.draft)
+            text, keyboard = operation_view(operation, settings.timezone)
+    except (CalendarError, InterpreterError) as exc:
+        text = str(exc)
+    except Exception:
+        text = "Não consegui preparar o pedido. Nenhuma alteração foi confirmada."
+    await update.message.reply_text(text, reply_markup=keyboard)
 
 
 async def agenda(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:

@@ -1,0 +1,30 @@
+{"frase": "oftalmo segunda 8h30", "tipo": "draft", "inicio": "2027-03-15T08:30", "titulo": ["oftalmo"]}
+{"frase": "anota aí: entrega do trabalho da faculdade dia 22 às 23h", "tipo": "draft", "inicio": "2027-03-22T23:00", "titulo": ["entrega do trabalho da faculdade"]}
+{"frase": "jantar com a Marina sexta 8 da noite", "tipo": "draft", "inicio": "2027-03-12T20:00", "titulo": ["jantar com a marina"]}
+{"frase": "preciso levar o carro na oficina amanhã às 9 da manhã", "tipo": "draft", "inicio": "2027-03-11T09:00", "titulo": ["levar o carro na oficina", "carro na oficina"]}
+{"frase": "terça que vem tem prova de cálculo às 19:00, dura 2 horas", "tipo": "draft", "inicio": "2027-03-16T19:00", "duracao": 120, "titulo": ["prova de cálculo"]}
+{"frase": "reserva 30 minutos amanhã 11h pra ligar pro contador", "tipo": "draft", "inicio": "2027-03-11T11:00", "duracao": 30, "titulo": ["ligar pro contador"]}
+{"frase": "me lembra 15 minutos antes da reunião de equipe quinta 10h", "tipo": "draft", "inicio": "2027-03-11T10:00", "lembrete": 15, "titulo": ["reunião de equipe"]}
+{"frase": "fisioterapia 3 de abril às 16h por 50 min", "tipo": "draft", "inicio": "2027-04-03T16:00", "duracao": 50, "titulo": ["fisioterapia"]}
+{"frase": "aniversário da minha mãe domingo às 13h", "tipo": "draft", "inicio": "2027-03-14T13:00", "titulo": ["aniversário da minha mãe"]}
+{"frase": "hoje às 18h30 treino de futebol", "tipo": "draft", "inicio": "2027-03-10T18:30", "titulo": ["treino de futebol"]}
+{"frase": "marca uma visita ao apartamento daqui a 3 dias às 15h", "tipo": "draft", "inicio": "2027-03-13T15:00", "titulo": ["visita ao apartamento"]}
+{"frase": "gravação do podcast 02/04 14h duração 1h30 e avisa 1 dia antes", "tipo": "draft", "inicio": "2027-04-02T14:00", "duracao": 90, "lembrete": 1440, "titulo": ["gravação do podcast"]}
+{"frase": "exame de sangue amanhã sete da manhã", "tipo": "draft", "inicio": "2027-03-11T07:00", "titulo": ["exame de sangue"]}
+{"frase": "sexta da semana que vem às 17h happy hour", "tipo": "draft", "inicio": "2027-03-19T17:00", "titulo": ["happy hour"]}
+{"frase": "quero marcar corte de cabelo sábado 10h", "tipo": "draft", "inicio": "2027-03-13T10:00", "titulo": ["corte de cabelo"]}
+{"frase": "entrevista de emprego dia 18 às 14h, avisa meia hora antes", "tipo": "draft", "inicio": "2027-03-18T14:00", "lembrete": 30, "titulo": ["entrevista de emprego"]}
+{"frase": "marca pediatra", "tipo": "reply"}
+{"frase": "reunião com o contador semana que vem", "tipo": "reply"}
+{"frase": "dentista amanhã de tarde", "tipo": "reply"}
+{"frase": "buscar encomenda às 16h", "tipo": "reply"}
+{"frase": "aula de inglês quarta às 19h", "tipo": "reply"}
+{"frase": "consulta dia 31/02 às 10h", "tipo": "reply"}
+{"frase": "café com o Pedro sexta às 4", "tipo": "reply"}
+{"frase": "quais são meus compromissos de amanhã?", "tipo": "list"}
+{"frase": "tenho algo na sexta?", "tipo": "list"}
+{"frase": "cancela a fisioterapia", "tipo": "reply"}
+{"frase": "adia a reunião de equipe pra sexta às 11h", "tipo": "reply"}
+{"frase": "não vou mais no jantar de sexta", "tipo": "reply"}
+{"frase": "qual a capital da França?", "tipo": "reply"}
+{"frase": "obrigado!", "tipo": "reply"}
